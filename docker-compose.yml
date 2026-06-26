@@ -1,0 +1,22 @@
+﻿services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      DB_HOST: db
+      DB_USER: webuser
+      DB_PASS: webpass
+      DB_NAME: webapp
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.6
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: webapp
+      MARIADB_USER: webuser
+      MARIADB_PASSWORD: webpass
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
